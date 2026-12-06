@@ -1,0 +1,63 @@
+# A visitor clicks a track on the profile player, which opens a "play: <track>" issue.
+# This sets that track as now playing, rebuilds the README art, and closes the issue.
+name: Now playing
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# One pick at a time, in order, so two visitors never push over each other.
+concurrency:
+  group: now-playing
+  cancel-in-progress: false
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'play:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set now playing
+        id: pick
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: node scripts/play.mjs
+
+      - name: Commit
+        if: steps.pick.outputs.track != ''
+        env:
+          TRACK: ${{ steps.pick.outputs.track }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data assets
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Now playing: $TRACK (picked by @$ISSUE_USER)"
+          git push
+
+      - name: Reply and close
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          TRACK: ${{ steps.pick.outputs.track }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          if [ -n "$TRACK" ] && [ "$OUTCOME" = "success" ]; then
+            msg="Now playing **$TRACK** 🎶 Thanks for the pick! The profile shows it within a few minutes, after GitHub's image cache refreshes."
+            gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --comment "$msg"
+          elif [ -z "$TRACK" ]; then
+            msg="That track isn't in the playlist. Click a track on the profile to open a play request for it."
+            gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason "not planned" --comment "$msg"
+          fi

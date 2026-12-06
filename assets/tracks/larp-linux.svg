@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280" role="img" aria-label="larp-linux: A fake Arch desktop studio for social screenshots. Visual only.">
+  <style>
+    text { font-family: "Spotify Mix","Circular Std","Segoe UI Variable Display","Segoe UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif; }
+    .s14 { font-size: 14px; } .s15 { font-size: 15px; } .w6 { font-weight: 600; } .w7 { font-weight: 700; }
+  </style>
+  <defs>
+    <linearGradient id="g-album" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#15244d"/></linearGradient>
+    <linearGradient id="g-album-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <filter id="f-cover-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+    <symbol id="cover-larp" viewBox="0 0 100 100">
+    <defs><linearGradient id="g-larp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#1793d1"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#g-larp)"/>
+    <rect x="15" y="22" width="70" height="54" rx="5" fill="#0b1220" stroke="#7dd3fc" stroke-opacity=".6"/>
+    <rect x="15" y="22" width="70" height="10" rx="5" fill="#1e293b"/>
+    <circle cx="22" cy="27" r="2" fill="#f87171"/><circle cx="28" cy="27" r="2" fill="#fbbf24"/><circle cx="34" cy="27" r="2" fill="#4ade80"/>
+    <path d="M50 38 64.5 67 50 59.5 35.5 67Z" fill="#38bdf8"/></symbol>
+    <symbol id="cover-avatar" viewBox="0 0 100 100">
+    <defs><radialGradient id="g-av" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#14532d"/></radialGradient></defs>
+    <rect width="100" height="100" fill="url(#g-av)"/>
+    <g transform="translate(10 8) scale(.8)">
+  <g transform="rotate(-32 50 54)">
+    <ellipse cx="50" cy="54" rx="30" ry="22.5" fill="#fde047"/>
+    <path d="M78.5 48.5Q88 54 78.5 59.5Z M21.5 48.5Q12 54 21.5 59.5Z" fill="#fde047"/>
+  </g>
+  <path d="M80 33c-1-9 5-16 15-18 1 10-5 17-15 18Z" fill="#bbf7d0"/>
+  <path d="M78 36l3-4" stroke="#bbf7d0" stroke-width="2.5" stroke-linecap="round"/></g></symbol>
+  </defs>
+  <rect width="1000" height="280" rx="12" fill="url(#g-album)"/>
+  <rect width="1000" height="280" rx="12" fill="url(#g-album-shade)"/>
+  <g filter="url(#f-cover-shadow)"><rect x="32" y="36" width="208" height="208" rx="4" fill="#000"/></g>
+  <clipPath id="cc324"><rect x="32" y="36" width="208" height="208" rx="4"/></clipPath><g clip-path="url(#cc324)"><use href="#cover-larp" x="32" y="36" width="208" height="208"/></g>
+  <text x="272" y="86" class="s14 w6" fill="#ffffff">Single</text>
+  <text x="269" y="154" font-size="72" font-weight="900" letter-spacing="-2" fill="#ffffff">larp-linux</text>
+  <text x="272" y="190" class="s15" fill="#ffffff" fill-opacity=".75">A fake Arch desktop studio for social screenshots. Visual only.</text>
+  <clipPath id="cc325"><circle cx="284" cy="238" r="12"/></clipPath><g clip-path="url(#cc325)"><use href="#cover-avatar" x="272" y="226" width="24" height="24"/></g>
+  <text x="304" y="243" class="s14" fill="#b3b3b3"><tspan class="w7" fill="#ffffff">LemonMantis5571</tspan><tspan fill="#b3b3b3"> • </tspan>2026<tspan fill="#b3b3b3"> • </tspan>★ 1<tspan fill="#b3b3b3"> • </tspan>TypeScript</text>
+</svg>

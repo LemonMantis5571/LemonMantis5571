@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1040" width="1000" height="1040" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1068" width="1000" height="1068" role="img" aria-labelledby="title desc">
   <title id="title">Leonel Guerrero · Liked Repos</title>
-  <desc id="desc">A Spotify-style desktop player showing Leonel Guerrero's public repositories as a playlist, with Zest-Harness now playing.</desc>
+  <desc id="desc">A Spotify-style desktop player showing Leonel Guerrero's public repositories as a playlist, with Bifrost-RO now playing.</desc>
   
   <style>
     text { font-family: "Spotify Mix","Circular Std","Segoe UI Variable Display","Segoe UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif; }
@@ -24,14 +24,14 @@
     @keyframes d-ten { to { transform: translateY(-96px); } }
     @keyframes d-min { to { transform: translateY(-48px); } }
 
-    @keyframes ly0 { 0%, 7.0% { fill: #51250e; } 7.1%, 93% { fill: #fff; } 97%, 100% { fill: #51250e; } }
+    @keyframes ly0 { 0%, 7.0% { fill: #21184c; } 7.1%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
     .ly0 { fill: #fff; animation: ly0 14s linear infinite; }
-    @keyframes ly1 { 0%, 25.6% { fill: #51250e; } 25.7%, 93% { fill: #fff; } 97%, 100% { fill: #51250e; } }
+    @keyframes ly1 { 0%, 25.6% { fill: #21184c; } 25.7%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
     .ly1 { fill: #fff; animation: ly1 14s linear infinite; }
-    @keyframes ly2 { 0%, 44.2% { fill: #51250e; } 44.3%, 93% { fill: #fff; } 97%, 100% { fill: #51250e; } }
-    .ly2 { fill: #51250e; animation: ly2 14s linear infinite; }
-    @keyframes ly3 { 0%, 62.8% { fill: #51250e; } 62.9%, 93% { fill: #fff; } 97%, 100% { fill: #51250e; } }
-    .ly3 { fill: #51250e; animation: ly3 14s linear infinite; }
+    @keyframes ly2 { 0%, 44.2% { fill: #21184c; } 44.3%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
+    .ly2 { fill: #21184c; animation: ly2 14s linear infinite; }
+    @keyframes ly3 { 0%, 62.8% { fill: #21184c; } 62.9%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
+    .ly3 { fill: #21184c; animation: ly3 14s linear infinite; }
 
     @media (prefers-reduced-motion: reduce) {
       .eq, .progress, .clock, .lyric { animation: none; }
@@ -45,6 +45,7 @@
     <linearGradient id="g-bottom-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121212" stop-opacity="0"/><stop offset="1" stop-color="#121212"/></linearGradient>
     <linearGradient id="g-banner" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset=".6" stop-color="#166534"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
     <linearGradient id="g-banner-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".45" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-chip-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1630" stop-opacity="0"/><stop offset=".45" stop-color="#1c1630"/></linearGradient>
     <filter id="f-cover-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
     <symbol id="cover-liked" viewBox="0 0 100 100">
     <defs><linearGradient id="g-liked" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#450af5"/><stop offset="0.55" stop-color="#8e8ee5"/><stop offset="1" stop-color="#c4efd9"/></linearGradient></defs>
@@ -69,6 +70,27 @@
     <circle cx="52" cy="55" r="27.5" fill="#fdba74"/><path d="M52 55L52.00 27.50" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L68.16 32.75" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L78.15 46.50" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L78.15 63.50" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L68.16 77.25" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L52.00 82.50" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L35.84 77.25" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L25.85 63.50" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L25.85 46.50" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><path d="M52 55L35.84 32.75" stroke="#fff4e0" stroke-width="2.2" stroke-linecap="round"/><circle cx="52" cy="55" r="4.5" fill="#fff4e0"/>
     <circle cx="52" cy="55" r="27.5" fill="url(#g-zest-shine)"/>
     <text x="10" y="20" font-family='"Spotify Mix","Circular Std","Segoe UI Variable Display","Segoe UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif' font-size="10" font-weight="800" fill="#fff7ed" letter-spacing="1.5">ZEST</text></symbol>
+<symbol id="cover-bifrost" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="g-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0a3c"/><stop offset=".7" stop-color="#3b2a8f"/><stop offset="1" stop-color="#6d4fd6"/></linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="url(#g-bf)"/>
+    <circle cx="16" cy="18" r="1.2" fill="#fff"/><circle cx="34" cy="10" r=".9" fill="#fff"/><circle cx="84" cy="14" r="1.3" fill="#fff"/><circle cx="70" cy="28" r=".8" fill="#fff"/>
+    <path d="M4 78A46 40 0 0 1 96 78" fill="none" stroke="#f87171" stroke-width="3.2"/><path d="M7 78A43 37 0 0 1 93 78" fill="none" stroke="#fb923c" stroke-width="3.2"/><path d="M10 78A40 34 0 0 1 90 78" fill="none" stroke="#facc15" stroke-width="3.2"/><path d="M13 78A37 31 0 0 1 87 78" fill="none" stroke="#4ade80" stroke-width="3.2"/><path d="M16 78A34 28 0 0 1 84 78" fill="none" stroke="#38bdf8" stroke-width="3.2"/><path d="M19 78A31 25 0 0 1 81 78" fill="none" stroke="#818cf8" stroke-width="3.2"/><path d="M22 78A28 22 0 0 1 78 78" fill="none" stroke="#c084fc" stroke-width="3.2"/>
+    <path d="M0 78h100v22H0Z" fill="#0b0726"/>
+    <path d="M0 86h100M0 93h100M20 78l-8 22M40 78l-3 22M60 78l3 22M80 78l8 22" stroke="#8b7cf6" stroke-opacity=".5" stroke-width=".8"/>
+    <text x="50" y="58" text-anchor="middle" font-family='"Spotify Mix","Circular Std","Segoe UI Variable Display","Segoe UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif' font-size="11" font-weight="800" fill="#fff" letter-spacing="2">BIFROST</text></symbol>
+<symbol id="cover-edgestore" viewBox="0 0 100 100">
+    <defs><linearGradient id="g-es" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#042f2e"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#g-es)"/>
+    <path d="M30 66a14 14 0 0 1 2-27.8 19 19 0 0 1 36 4A12 12 0 0 1 70 66Z" fill="#ccfbf1"/>
+    <path d="M50 74V47M40 56l10-10 10 10" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="cover-ucp" viewBox="0 0 100 100">
+    <defs><linearGradient id="g-ucp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#be185d"/><stop offset="1" stop-color="#3b0764"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#g-ucp)"/>
+    <path d="M28 38h44l-4 40H32Z" fill="#fdf2f8"/>
+    <path d="M40 40v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M38 52h24M38 60h24M38 68h14" stroke="#be185d" stroke-width="3.2" stroke-linecap="round"/></symbol>
 <symbol id="cover-larp" viewBox="0 0 100 100">
     <defs><linearGradient id="g-larp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#1793d1"/></linearGradient></defs>
     <rect width="100" height="100" fill="url(#g-larp)"/>
@@ -157,7 +179,7 @@
   <path d="M78 36l3-4" stroke="#bbf7d0" stroke-width="2.5" stroke-linecap="round"/></g></symbol>
   </defs>
 
-  <rect width="1000" height="1040" rx="14" fill="#000000"/>
+  <rect width="1000" height="1068" rx="14" fill="#000000"/>
   
   <g>
     <g transform="translate(16 22) scale(0.8333333333333334)" color="#b3b3b3"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></g>
@@ -189,17 +211,17 @@
     <g transform="translate(35 131) scale(0.75)" color="#b3b3b3"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
     <rect x="14" y="166" width="60" height="60" rx="6" fill="#2a2a2a"/>
     <clipPath id="cc1"><rect x="20" y="172" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc1)"><use href="#cover-liked" x="20" y="172" width="48" height="48"/></g>
-    <clipPath id="cc2"><rect x="20" y="236" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc2)"><use href="#cover-zest" x="20" y="236" width="48" height="48"/></g>
+    <clipPath id="cc2"><rect x="20" y="236" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc2)"><use href="#cover-bifrost" x="20" y="236" width="48" height="48"/></g>
     <clipPath id="cc3"><circle cx="44" cy="324" r="24"/></clipPath><g clip-path="url(#cc3)"><use href="#cover-org" x="20" y="300" width="48" height="48"/></g>
     <clipPath id="cc4"><rect x="20" y="364" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc4)"><use href="#cover-limebot" x="20" y="364" width="48" height="48"/></g>
     <clipPath id="cc5"><rect x="20" y="428" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc5)"><use href="#cover-pokemmo" x="20" y="428" width="48" height="48"/></g>
-    <clipPath id="cc6"><rect x="20" y="492" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc6)"><use href="#cover-aero" x="20" y="492" width="48" height="48"/></g>
-    <clipPath id="cc7"><circle cx="44" cy="580" r="24"/></clipPath><g clip-path="url(#cc7)"><use href="#cover-avatar" x="20" y="556" width="48" height="48"/></g>
-    <clipPath id="cc8"><rect x="20" y="620" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc8)"><use href="#cover-amess" x="20" y="620" width="48" height="48"/></g>
-    <clipPath id="cc9"><rect x="20" y="684" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc9)"><use href="#cover-larp" x="20" y="684" width="48" height="48"/></g>
-    <clipPath id="cc10"><rect x="20" y="748" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc10)"><use href="#cover-ethereal" x="20" y="748" width="48" height="48"/></g>
-    <clipPath id="cc11"><rect x="20" y="812" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc11)"><use href="#cover-mcp" x="20" y="812" width="48" height="48"/></g>
-    <clipPath id="cc12"><rect x="20" y="876" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc12)"><use href="#cover-silentfail" x="20" y="876" width="48" height="48"/></g>
+    <clipPath id="cc6"><rect x="20" y="492" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc6)"><use href="#cover-zest" x="20" y="492" width="48" height="48"/></g>
+    <clipPath id="cc7"><circle cx="44" cy="580" r="24"/></clipPath><g clip-path="url(#cc7)"><use href="#cover-edgestore" x="20" y="556" width="48" height="48"/></g>
+    <clipPath id="cc8"><circle cx="44" cy="644" r="24"/></clipPath><g clip-path="url(#cc8)"><use href="#cover-ucp" x="20" y="620" width="48" height="48"/></g>
+    <clipPath id="cc9"><circle cx="44" cy="708" r="24"/></clipPath><g clip-path="url(#cc9)"><use href="#cover-avatar" x="20" y="684" width="48" height="48"/></g>
+    <clipPath id="cc10"><rect x="20" y="748" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc10)"><use href="#cover-larp" x="20" y="748" width="48" height="48"/></g>
+    <clipPath id="cc11"><rect x="20" y="812" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc11)"><use href="#cover-aero" x="20" y="812" width="48" height="48"/></g>
+    <clipPath id="cc12"><rect x="20" y="876" width="48" height="48" rx="4"/></clipPath><g clip-path="url(#cc12)"><use href="#cover-amess" x="20" y="876" width="48" height="48"/></g>
   </g>
   
   <clipPath id="clip-main"><rect x="88" y="64" width="632" height="896" rx="8"/></clipPath>
@@ -217,7 +239,7 @@
     <text x="313" y="258" class="hero" fill="#ffffff">Liked Repos</text>
     <text x="316" y="284" class="s13" fill="#b3b3b3">Agents, dev tools, games and themes, shipped from El Salvador.</text>
     <clipPath id="cc14"><circle cx="327" cy="304" r="11"/></clipPath><g clip-path="url(#cc14)"><use href="#cover-avatar" x="316" y="293" width="22" height="22"/></g>
-    <text x="344" y="309" class="s13"><tspan class="w7" fill="#ffffff">Leonel Guerrero</tspan><tspan fill="#b3b3b3"> • 19 repos, 5 yr of commits</tspan></text>
+    <text x="344" y="309" class="s13"><tspan class="w7" fill="#ffffff">Leonel Guerrero</tspan><tspan fill="#b3b3b3"> • 21 repos, about 5 yr</tspan></text>
     
     <circle cx="140" cy="374" r="28" fill="#1ed760"/>
     <g transform="translate(128 362) scale(1)" color="#000"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></g>
@@ -227,18 +249,19 @@
     <g transform="translate(282 360) scale(1.1666666666666667)" color="#b3b3b3"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></g>
 
     <g transform="translate(514 365) scale(0.75)" color="#b3b3b3"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
-    <text x="666" y="379" text-anchor="end" class="s13 w6" fill="#b3b3b3">Recently pushed</text>
+    <text x="666" y="379" text-anchor="end" class="s13 w6" fill="#b3b3b3">Custom order</text>
     <g transform="translate(676 364) scale(0.8333333333333334)" color="#b3b3b3"><path d="M3 6h2M3 12h2M3 18h2M8 6h13M8 12h13M8 18h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
-    <rect x="112" y="420" width="72" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="148" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Agents</text>
-    <rect x="192" y="420" width="57" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="220.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Rust</text>
-    <rect x="257" y="420" width="99" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="306.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">TypeScript</text>
-    <rect x="364" y="420" width="72" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="400" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Python</text>
-    <rect x="444" y="420" width="55" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="471.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">MCP</text>
-    <rect x="507" y="420" width="68" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="541" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Games</text>
-    <rect x="583" y="420" width="83" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="624.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Pokémon</text>
-    <rect x="674" y="420" width="75" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="711.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Themes</text>
-    <rect x="757" y="420" width="52" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="783" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Web</text>
-    <rect x="817" y="420" width="61" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="847.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Tools</text>
+    <rect x="112" y="420" width="68" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="146" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Games</text>
+    <rect x="188" y="420" width="72" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="224" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Agents</text>
+    <rect x="268" y="420" width="99" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="317.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">JavaScript</text>
+    <rect x="375" y="420" width="99" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="424.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">TypeScript</text>
+    <rect x="482" y="420" width="57" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="510.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Rust</text>
+    <rect x="547" y="420" width="72" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="583" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Python</text>
+    <rect x="627" y="420" width="105" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="679.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Open source</text>
+    <rect x="740" y="420" width="75" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="777.5" y="441" text-anchor="middle" class="s13 w6" fill="#ffffff">Themes</text>
+    <rect x="630" y="416" width="90" height="40" fill="url(#g-chip-fade)"/>
+    <circle cx="686" cy="436" r="16" fill="#1f1f1f"/>
+    <g transform="translate(677 427) scale(0.75)" color="#ffffff"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
     
     <text x="118" y="478" text-anchor="middle" class="s14" fill="#b3b3b3">#</text>
     <text x="140" y="478" class="s14" fill="#b3b3b3">Title</text>
@@ -249,102 +272,102 @@
     
     <g>
       <g><rect class="eq eq0" x="111" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq1" x="115" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq2" x="119" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq3" x="123" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/></g>
-      <clipPath id="cc15"><rect x="140" y="507" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc15)"><use href="#cover-zest" x="140" y="507" width="40" height="40"/></g>
-      <text x="192" y="524" class="s15 w5" fill="#1ed760">Zest-Harness</text>
+      <clipPath id="cc15"><rect x="140" y="507" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc15)"><use href="#cover-bifrost" x="140" y="507" width="40" height="40"/></g>
+      <text x="192" y="524" class="s15 w5" fill="#1ed760">Bifrost-RO</text>
       <rect x="192" y="531" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="542" text-anchor="middle" class="s9 w7" fill="#000">RS</text>
+      <text x="202" y="542" text-anchor="middle" class="s9 w7" fill="#000">JS</text>
       <text x="218" y="543" class="s13" fill="#b3b3b3">LemonMantis5571</text>
-      <text x="404" y="532" class="s13" fill="#b3b3b3">Agent harness</text>
-      <text x="550" y="532" class="s13" fill="#b3b3b3">Sep 27, 2026</text>
-      <text x="692" y="532" text-anchor="end" class="s13 tab" fill="#b3b3b3">3</text>
+      <text x="404" y="532" class="s13" fill="#b3b3b3">Browser MMO client</text>
+      <text x="550" y="532" class="s13" fill="#b3b3b3">Dec 5, 2026</text>
+      <text x="692" y="532" text-anchor="end" class="s13 tab" fill="#b3b3b3">13</text>
     </g>
     <g>
       <text x="118" y="586" text-anchor="middle" class="s15" fill="#b3b3b3">2</text>
-      <clipPath id="cc16"><rect x="140" y="561" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc16)"><use href="#cover-larp" x="140" y="561" width="40" height="40"/></g>
-      <text x="192" y="578" class="s15 w5" fill="#ffffff">larp-linux</text>
+      <clipPath id="cc16"><rect x="140" y="561" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc16)"><use href="#cover-limebot" x="140" y="561" width="40" height="40"/></g>
+      <text x="192" y="578" class="s15 w5" fill="#ffffff">LimeBot-OS</text>
       <rect x="192" y="585" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="596" text-anchor="middle" class="s9 w7" fill="#000">TS</text>
-      <text x="218" y="597" class="s13" fill="#b3b3b3">LemonMantis5571</text>
-      <text x="404" y="586" class="s13" fill="#b3b3b3">Fake Arch desktop</text>
-      <text x="550" y="586" class="s13" fill="#b3b3b3">Sep 10, 2026</text>
-      <text x="692" y="586" text-anchor="end" class="s13 tab" fill="#b3b3b3">0</text>
+      <text x="202" y="596" text-anchor="middle" class="s9 w7" fill="#000">PY</text>
+      <text x="218" y="597" class="s13" fill="#b3b3b3">Ethereal-Lemons</text>
+      <text x="404" y="586" class="s13" fill="#b3b3b3">Agentic assistant</text>
+      <text x="550" y="586" class="s13" fill="#b3b3b3">Nov 8, 2026</text>
+      <text x="692" y="586" text-anchor="end" class="s13 tab" fill="#b3b3b3">15</text>
     </g>
     <g>
       <text x="118" y="640" text-anchor="middle" class="s15" fill="#b3b3b3">3</text>
-      <clipPath id="cc17"><rect x="140" y="615" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc17)"><use href="#cover-limebot" x="140" y="615" width="40" height="40"/></g>
-      <text x="192" y="632" class="s15 w5" fill="#ffffff">LimeBot-OS</text>
+      <clipPath id="cc17"><rect x="140" y="615" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc17)"><use href="#cover-pokemmo" x="140" y="615" width="40" height="40"/></g>
+      <text x="192" y="632" class="s15 w5" fill="#ffffff">PokeMMO-Utilities</text>
       <rect x="192" y="639" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="650" text-anchor="middle" class="s9 w7" fill="#000">PY</text>
-      <text x="218" y="651" class="s13" fill="#b3b3b3">Ethereal-Lemons</text>
-      <text x="404" y="640" class="s13" fill="#b3b3b3">Agentic assistant</text>
-      <text x="550" y="640" class="s13" fill="#b3b3b3">Sep 3, 2026</text>
-      <text x="692" y="640" text-anchor="end" class="s13 tab" fill="#b3b3b3">16</text>
+      <text x="202" y="650" text-anchor="middle" class="s9 w7" fill="#000">TS</text>
+      <text x="218" y="651" class="s13" fill="#b3b3b3">LemonMantis5571</text>
+      <text x="404" y="640" class="s13" fill="#b3b3b3">PokeMMO toolkit</text>
+      <text x="550" y="640" class="s13" fill="#b3b3b3">May 23, 2026</text>
+      <text x="692" y="640" text-anchor="end" class="s13 tab" fill="#b3b3b3">12</text>
     </g>
     <g>
       <text x="118" y="694" text-anchor="middle" class="s15" fill="#b3b3b3">4</text>
-      <clipPath id="cc18"><rect x="140" y="669" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc18)"><use href="#cover-aero" x="140" y="669" width="40" height="40"/></g>
-      <text x="192" y="686" class="s15 w5" fill="#ffffff">Aero-Webring</text>
-      <rect x="192" y="693" width="26" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="205" y="704" text-anchor="middle" class="s9 w7" fill="#000">CSS</text>
-      <text x="224" y="705" class="s13" fill="#b3b3b3">LemonMantis5571</text>
-      <text x="404" y="694" class="s13" fill="#b3b3b3">Webring template</text>
-      <text x="550" y="694" class="s13" fill="#b3b3b3">Aug 9, 2026</text>
-      <text x="692" y="694" text-anchor="end" class="s13 tab" fill="#b3b3b3">0</text>
+      <clipPath id="cc18"><rect x="140" y="669" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc18)"><use href="#cover-zest" x="140" y="669" width="40" height="40"/></g>
+      <text x="192" y="686" class="s15 w5" fill="#ffffff">Zest-Harness</text>
+      <rect x="192" y="693" width="20" height="15" rx="2" fill="#b3b3b3"/>
+      <text x="202" y="704" text-anchor="middle" class="s9 w7" fill="#000">RS</text>
+      <text x="218" y="705" class="s13" fill="#b3b3b3">LemonMantis5571</text>
+      <text x="404" y="694" class="s13" fill="#b3b3b3">Agent harness</text>
+      <text x="550" y="694" class="s13" fill="#b3b3b3">Dec 2, 2026</text>
+      <text x="692" y="694" text-anchor="end" class="s13 tab" fill="#b3b3b3">3</text>
     </g>
     <g>
       <text x="118" y="748" text-anchor="middle" class="s15" fill="#b3b3b3">5</text>
-      <clipPath id="cc19"><rect x="140" y="723" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc19)"><use href="#cover-amess" x="140" y="723" width="40" height="40"/></g>
-      <text x="192" y="740" class="s15 w5" fill="#ffffff">A-mess Visual Novel</text>
+      <clipPath id="cc19"><rect x="140" y="723" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc19)"><use href="#cover-edgestore" x="140" y="723" width="40" height="40"/></g>
+      <text x="192" y="740" class="s15 w5" fill="#ffffff">edgestore</text>
       <rect x="192" y="747" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="758" text-anchor="middle" class="s9 w7" fill="#000">PY</text>
-      <text x="218" y="759" class="s13" fill="#b3b3b3">LemonMantis5571</text>
-      <text x="404" y="748" class="s13" fill="#b3b3b3">Visual novel</text>
-      <text x="550" y="748" class="s13" fill="#b3b3b3">Jul 26, 2026</text>
-      <text x="692" y="748" text-anchor="end" class="s13 tab" fill="#b3b3b3">5</text>
+      <text x="202" y="758" text-anchor="middle" class="s9 w7" fill="#000">TS</text>
+      <text x="218" y="759" class="s13" fill="#b3b3b3">edgestorejs, LemonMantis…</text>
+      <text x="404" y="748" class="s13" fill="#b3b3b3">File uploads</text>
+      <text x="550" y="748" class="s13" fill="#b3b3b3">Jun 29, 2023</text>
+      <text x="692" y="748" text-anchor="end" class="s13 tab" fill="#b3b3b3">454</text>
     </g>
     <g>
       <text x="118" y="802" text-anchor="middle" class="s15" fill="#b3b3b3">6</text>
-      <clipPath id="cc20"><rect x="140" y="777" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc20)"><use href="#cover-mcp" x="140" y="777" width="40" height="40"/></g>
-      <text x="192" y="794" class="s15 w5" fill="#ffffff">MCP-Discord-Image…</text>
-      <rect x="192" y="801" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="812" text-anchor="middle" class="s9 w7" fill="#000">TS</text>
-      <text x="218" y="813" class="s13" fill="#b3b3b3">LemonMantis5571</text>
-      <text x="404" y="802" class="s13" fill="#b3b3b3">Discord MCP</text>
-      <text x="550" y="802" class="s13" fill="#b3b3b3">Jul 19, 2026</text>
-      <text x="692" y="802" text-anchor="end" class="s13 tab" fill="#b3b3b3">0</text>
+      <clipPath id="cc20"><rect x="140" y="777" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc20)"><use href="#cover-ucp" x="140" y="777" width="40" height="40"/></g>
+      <text x="192" y="794" class="s15 w5" fill="#ffffff">awesome-ucp</text>
+      <rect x="192" y="801" width="22" height="15" rx="2" fill="#b3b3b3"/>
+      <text x="203" y="812" text-anchor="middle" class="s9 w7" fill="#000">MD</text>
+      <text x="220" y="813" class="s13" fill="#b3b3b3">Upsonic, LemonMantis5571</text>
+      <text x="404" y="802" class="s13" fill="#b3b3b3">UCP awesome list</text>
+      <text x="550" y="802" class="s13" fill="#b3b3b3">Jan 12, 2026</text>
+      <text x="692" y="802" text-anchor="end" class="s13 tab" fill="#b3b3b3">131</text>
     </g>
     <g>
       <text x="118" y="856" text-anchor="middle" class="s15" fill="#b3b3b3">7</text>
-      <clipPath id="cc21"><rect x="140" y="831" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc21)"><use href="#cover-ethereal" x="140" y="831" width="40" height="40"/></g>
-      <text x="192" y="848" class="s15 w5" fill="#ffffff">Ethereal-Theme</text>
+      <clipPath id="cc21"><rect x="140" y="831" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc21)"><use href="#cover-larp" x="140" y="831" width="40" height="40"/></g>
+      <text x="192" y="848" class="s15 w5" fill="#ffffff">larp-linux</text>
       <rect x="192" y="855" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="866" text-anchor="middle" class="s9 w7" fill="#000">JS</text>
-      <text x="218" y="867" class="s13" fill="#b3b3b3">Ethereal-Lemons</text>
-      <text x="404" y="856" class="s13" fill="#b3b3b3">VS Code theme</text>
-      <text x="550" y="856" class="s13" fill="#b3b3b3">Jul 16, 2026</text>
-      <text x="692" y="856" text-anchor="end" class="s13 tab" fill="#b3b3b3">2</text>
+      <text x="202" y="866" text-anchor="middle" class="s9 w7" fill="#000">TS</text>
+      <text x="218" y="867" class="s13" fill="#b3b3b3">LemonMantis5571</text>
+      <text x="404" y="856" class="s13" fill="#b3b3b3">Fake Arch desktop</text>
+      <text x="550" y="856" class="s13" fill="#b3b3b3">Sep 10, 2026</text>
+      <text x="692" y="856" text-anchor="end" class="s13 tab" fill="#b3b3b3">1</text>
     </g>
     <g>
       <text x="118" y="910" text-anchor="middle" class="s15" fill="#b3b3b3">8</text>
-      <clipPath id="cc22"><rect x="140" y="885" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc22)"><use href="#cover-pokemmo" x="140" y="885" width="40" height="40"/></g>
-      <text x="192" y="902" class="s15 w5" fill="#ffffff">PokeMMO-Utilities</text>
-      <rect x="192" y="909" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="920" text-anchor="middle" class="s9 w7" fill="#000">TS</text>
-      <text x="218" y="921" class="s13" fill="#b3b3b3">LemonMantis5571</text>
-      <text x="404" y="910" class="s13" fill="#b3b3b3">PokeMMO toolkit</text>
-      <text x="550" y="910" class="s13" fill="#b3b3b3">May 23, 2026</text>
-      <text x="692" y="910" text-anchor="end" class="s13 tab" fill="#b3b3b3">12</text>
+      <clipPath id="cc22"><rect x="140" y="885" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc22)"><use href="#cover-aero" x="140" y="885" width="40" height="40"/></g>
+      <text x="192" y="902" class="s15 w5" fill="#ffffff">Aero-Webring</text>
+      <rect x="192" y="909" width="26" height="15" rx="2" fill="#b3b3b3"/>
+      <text x="205" y="920" text-anchor="middle" class="s9 w7" fill="#000">CSS</text>
+      <text x="224" y="921" class="s13" fill="#b3b3b3">LemonMantis5571</text>
+      <text x="404" y="910" class="s13" fill="#b3b3b3">Webring template</text>
+      <text x="550" y="910" class="s13" fill="#b3b3b3">Aug 9, 2026</text>
+      <text x="692" y="910" text-anchor="end" class="s13 tab" fill="#b3b3b3">0</text>
     </g>
     <g>
       <text x="118" y="964" text-anchor="middle" class="s15" fill="#b3b3b3">9</text>
-      <clipPath id="cc23"><rect x="140" y="939" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc23)"><use href="#cover-silentfail" x="140" y="939" width="40" height="40"/></g>
-      <text x="192" y="956" class="s15 w5" fill="#ffffff">SilentFail</text>
+      <clipPath id="cc23"><rect x="140" y="939" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc23)"><use href="#cover-amess" x="140" y="939" width="40" height="40"/></g>
+      <text x="192" y="956" class="s15 w5" fill="#ffffff">A-mess Visual Novel</text>
       <rect x="192" y="963" width="20" height="15" rx="2" fill="#b3b3b3"/>
-      <text x="202" y="974" text-anchor="middle" class="s9 w7" fill="#000">TS</text>
-      <text x="218" y="975" class="s13" fill="#b3b3b3">Ethereal-Lemons</text>
-      <text x="404" y="964" class="s13" fill="#b3b3b3">Cron monitor</text>
-      <text x="550" y="964" class="s13" fill="#b3b3b3">Mar 26, 2026</text>
-      <text x="692" y="964" text-anchor="end" class="s13 tab" fill="#b3b3b3">7</text>
+      <text x="202" y="974" text-anchor="middle" class="s9 w7" fill="#000">PY</text>
+      <text x="218" y="975" class="s13" fill="#b3b3b3">LemonMantis5571</text>
+      <text x="404" y="964" class="s13" fill="#b3b3b3">Visual novel</text>
+      <text x="550" y="964" class="s13" fill="#b3b3b3">Jul 26, 2026</text>
+      <text x="692" y="964" text-anchor="end" class="s13 tab" fill="#b3b3b3">5</text>
     </g>
     <rect x="88" y="920" width="632" height="40" fill="url(#g-bottom-fade)"/>
   </g>
@@ -355,17 +378,17 @@
     <text x="744" y="96" class="s15 w7" fill="#ffffff">Liked Repos</text>
     <g transform="translate(932 84) scale(0.75)" color="#b3b3b3"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></g>
     <g transform="translate(958 84) scale(0.75)" color="#b3b3b3"><path d="m6.5 6.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="1.4"/></g>
-    <clipPath id="cc24"><rect x="744" y="114" width="232" height="232" rx="8"/></clipPath><g clip-path="url(#cc24)"><use href="#cover-zest" x="744" y="114" width="232" height="232"/></g>
-    <text x="744" y="382" class="s22 w7" fill="#ffffff">Zest-Harness</text>
+    <clipPath id="cc24"><rect x="744" y="114" width="232" height="232" rx="8"/></clipPath><g clip-path="url(#cc24)"><use href="#cover-bifrost" x="744" y="114" width="232" height="232"/></g>
+    <text x="744" y="382" class="w7" font-size="22" fill="#ffffff">Bifrost-RO</text>
     <text x="744" y="404" class="s14" fill="#b3b3b3">LemonMantis5571</text>
     <g transform="translate(952 372) scale(1)" color="#1ed760"><circle cx="12" cy="12" r="10" fill="#1ed760"/><path d="m7.2 12.3 3.1 3.1 6.5-6.6" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
     
-    <rect x="744" y="424" width="232" height="180" rx="8" fill="#b4531f"/>
+    <rect x="744" y="424" width="232" height="180" rx="8" fill="#4a36a8"/>
     <text x="760" y="452" class="s14 w7" fill="#ffffff">Lyrics preview</text>
-    <text x="760" y="486" class="s18 w7 lyric ly0">A local-first coding</text>
-    <text x="760" y="514" class="s18 w7 lyric ly1">harness for agent</text>
-    <text x="760" y="542" class="s18 w7 lyric ly2">orchestration, with</text>
-    <text x="760" y="570" class="s18 w7 lyric ly3">explicit delegation.</text>
+    <text x="760" y="486" class="s18 w7 lyric ly0">Pre-Renewal Ragnarok</text>
+    <text x="760" y="514" class="s18 w7 lyric ly1">Online in the browser: a</text>
+    <text x="760" y="542" class="s18 w7 lyric ly2">WebGL 2 client and a</text>
+    <text x="760" y="570" class="s18 w7 lyric ly3">local rAthena host…</text>
     
     <rect x="744" y="620" width="232" height="330" rx="8" fill="#1f1f1f"/>
     <clipPath id="clip-banner"><path d="M744 760V628a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8V760Z"/></clipPath>
@@ -395,10 +418,10 @@
   </g>
   
   <g>
-    <clipPath id="cc25"><rect x="16" y="976" width="56" height="56" rx="4"/></clipPath><g clip-path="url(#cc25)"><use href="#cover-zest" x="16" y="976" width="56" height="56"/></g>
-    <text x="84" y="1000" class="s14 w6" fill="#ffffff">Zest-Harness</text>
+    <clipPath id="cc25"><rect x="16" y="976" width="56" height="56" rx="4"/></clipPath><g clip-path="url(#cc25)"><use href="#cover-bifrost" x="16" y="976" width="56" height="56"/></g>
+    <text x="84" y="1000" class="s14 w6" fill="#ffffff">Bifrost-RO</text>
     <text x="84" y="1019" class="s12" fill="#b3b3b3">LemonMantis5571</text>
-    <g transform="translate(188 988) scale(0.6666666666666666)" color="#1ed760"><circle cx="12" cy="12" r="10" fill="#1ed760"/><path d="m7.2 12.3 3.1 3.1 6.5-6.6" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(198 988) scale(0.6666666666666666)" color="#1ed760"><circle cx="12" cy="12" r="10" fill="#1ed760"/><path d="m7.2 12.3 3.1 3.1 6.5-6.6" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
 
     <g transform="translate(396 986) scale(0.8333333333333334)" color="#1ed760"><path d="M3 17h3.2c1.4 0 2.3-.5 3.1-1.6L14.7 8.6c.8-1.1 1.7-1.6 3.1-1.6H21M3 7h3.2c1.4 0 2.3.5 3.1 1.6l.9 1.2M13.8 14.2l.9 1.2c.8 1.1 1.7 1.6 3.1 1.6H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
     <circle cx="406" cy="1010" r="1.8" fill="#1ed760"/>
@@ -420,14 +443,24 @@
     <rect class="progress" x="328" y="1020" width="344" height="4" rx="2" fill="#ffffff"/>
     <text x="684" y="1026" class="s12 tab" fill="#b3b3b3">3:00</text>
 
-    <g transform="translate(764 987) scale(0.75)" color="#1ed760"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 8h3.5v8H14Z" fill="currentColor"/></g>
-    <circle cx="773" cy="1010" r="1.8" fill="#1ed760"/>
-    <g transform="translate(794 987) scale(0.75)" color="#b3b3b3"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
-    <g transform="translate(824 987) scale(0.75)" color="#b3b3b3"><path d="M3 5.5h14M3 10.5h14M3 15.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 13.5v7l6-3.5Z" fill="currentColor"/></g>
-    <g transform="translate(854 987) scale(0.75)" color="#b3b3b3"><rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7" r="1.1" fill="currentColor"/></g>
-    <g transform="translate(884 987) scale(0.75)" color="#b3b3b3"><path d="M3.5 9h4l5-4.2v14.4L7.5 15h-4Z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
-    <rect x="908" y="994" width="52" height="4" rx="2" fill="#4d4d4d"/>
-    <rect x="908" y="994" width="38" height="4" rx="2" fill="#ffffff"/>
+    <g transform="translate(730 987) scale(0.75)" color="#1ed760"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 8h3.5v8H14Z" fill="currentColor"/></g>
+    <circle cx="739" cy="1010" r="1.8" fill="#1ed760"/>
+    <g transform="translate(760 987) scale(0.75)" color="#b3b3b3"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g transform="translate(790 987) scale(0.75)" color="#b3b3b3"><path d="M3 5.5h14M3 10.5h14M3 15.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 13.5v7l6-3.5Z" fill="currentColor"/></g>
+    <g transform="translate(820 987) scale(0.75)" color="#b3b3b3"><rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7" r="1.1" fill="currentColor"/></g>
+    <g transform="translate(850 987) scale(0.75)" color="#b3b3b3"><path d="M3.5 9h4l5-4.2v14.4L7.5 15h-4Z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <rect x="874" y="994" width="56" height="4" rx="2" fill="#4d4d4d"/>
+    <rect x="874" y="994" width="40" height="4" rx="2" fill="#ffffff"/>
+    <g transform="translate(942 987) scale(0.75)" color="#b3b3b3"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="12" width="6.5" height="5" rx="1" fill="currentColor"/></g>
     <g transform="translate(970 987) scale(0.75)" color="#b3b3b3"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  
+  <clipPath id="clip-frame"><rect width="1000" height="1068" rx="14"/></clipPath>
+  <g clip-path="url(#clip-frame)">
+    <rect x="0" y="1040" width="1000" height="28" fill="#1ed760"/>
+    <g transform="translate(18 1047) scale(0.5833333333333334)" color="#000"><path d="M7 4.5v15L19.5 12Z" fill="currentColor"/></g>
+    <text x="38" y="1059" class="s13 w7" fill="#000">Click any track to play it on this profile</text>
+    <g transform="translate(757.446 1046) scale(0.6666666666666666)" color="#000"><path d="M3.5 9h4l5-4.2v14.4L7.5 15h-4Z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+    <text x="972" y="1059" text-anchor="end" class="s13 w7" fill="#000">Listening on lemonmantis.dev</text>
   </g>
 </svg>

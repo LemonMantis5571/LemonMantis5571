@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280" role="img" aria-label="LimeBot-OS: A self-hosted, agentic AI assistant with multi-channel support, persistent memory and a real-time web dashboard.">
+  <style>
+    text { font-family: "Spotify Mix","Circular Std","Segoe UI Variable Display","Segoe UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif; }
+    .s14 { font-size: 14px; } .s15 { font-size: 15px; } .w6 { font-weight: 600; } .w7 { font-weight: 700; }
+  </style>
+  <defs>
+    <linearGradient id="g-album" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d7c0f"/><stop offset="1" stop-color="#243211"/></linearGradient>
+    <linearGradient id="g-album-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <filter id="f-cover-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+    <symbol id="cover-limebot" viewBox="0 0 100 100">
+    <defs><linearGradient id="g-lime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f99d"/><stop offset="1" stop-color="#4d7c0f"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#g-lime)"/>
+    <path d="M50 36V24" stroke="#1a2e05" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="19" r="7.5" fill="#ecfccb" stroke="#1a2e05" stroke-width="2.5"/>
+    <path d="M50 12.5v13M43.5 19h13" stroke="#65a30d" stroke-width="1.6"/>
+    <rect x="20" y="48" width="8" height="16" rx="3" fill="#1a2e05"/><rect x="72" y="48" width="8" height="16" rx="3" fill="#1a2e05"/>
+    <rect x="25" y="35" width="50" height="42" rx="13" fill="#1a2e05"/>
+    <circle cx="40" cy="54" r="6" fill="#bef264"/><circle cx="60" cy="54" r="6" fill="#bef264"/>
+    <path d="M42 66q8 5 16 0" fill="none" stroke="#bef264" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="cover-org" viewBox="0 0 100 100">
+    <defs><radialGradient id="g-org" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#4c1d95"/><stop offset="1" stop-color="#0f0a2e"/></radialGradient></defs>
+    <rect width="100" height="100" fill="url(#g-org)"/>
+    <g transform="translate(12 10) scale(.76)">
+  <g transform="rotate(-32 50 54)">
+    <ellipse cx="50" cy="54" rx="30" ry="22.5" fill="#fde047"/>
+    <path d="M78.5 48.5Q88 54 78.5 59.5Z M21.5 48.5Q12 54 21.5 59.5Z" fill="#fde047"/>
+  </g>
+  <path d="M80 33c-1-9 5-16 15-18 1 10-5 17-15 18Z" fill="#a3e635"/>
+  <path d="M78 36l3-4" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round"/></g></symbol>
+  </defs>
+  <rect width="1000" height="280" rx="12" fill="url(#g-album)"/>
+  <rect width="1000" height="280" rx="12" fill="url(#g-album-shade)"/>
+  <g filter="url(#f-cover-shadow)"><rect x="32" y="36" width="208" height="208" rx="4" fill="#000"/></g>
+  <clipPath id="cc314"><rect x="32" y="36" width="208" height="208" rx="4"/></clipPath><g clip-path="url(#cc314)"><use href="#cover-limebot" x="32" y="36" width="208" height="208"/></g>
+  <text x="272" y="86" class="s14 w6" fill="#ffffff">Single</text>
+  <text x="269" y="154" font-size="72" font-weight="900" letter-spacing="-2" fill="#ffffff">LimeBot-OS</text>
+  <text x="272" y="190" class="s15" fill="#ffffff" fill-opacity=".75">A self-hosted, agentic AI assistant with multi-channel support, persistent memory and a</text>
+  <text x="272" y="211" class="s15" fill="#ffffff" fill-opacity=".75">real-time web dashboard.</text>
+  <clipPath id="cc315"><circle cx="284" cy="238" r="12"/></clipPath><g clip-path="url(#cc315)"><use href="#cover-org" x="272" y="226" width="24" height="24"/></g>
+  <text x="304" y="243" class="s14" fill="#b3b3b3"><tspan class="w7" fill="#ffffff">Ethereal-Lemons</tspan><tspan fill="#b3b3b3"> • </tspan>2026<tspan fill="#b3b3b3"> • </tspan>★ 15<tspan fill="#b3b3b3"> • </tspan>Python</text>
+</svg>

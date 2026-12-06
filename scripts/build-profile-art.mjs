@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the Spotify-style profile art used by README.md.
 // Edit the data blocks below, then run:  node scripts/build-profile-art.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,33 +22,43 @@ const PROFILE = {
 const PLAYLIST = {
   title: 'Liked Repos',
   description: 'Agents, dev tools, games and themes, shipped from El Salvador.',
-  stats: '19 repos, 5 yr of commits',
+  stats: '21 repos, about 5 yr',
 };
 
-// Sorted like Spotify's "Recently added": newest push first.
-// `label` overrides `name` when a repo name is too long for the Title column.
-const TRACKS = [
-  { name: 'Zest-Harness', owner: 'LemonMantis5571', lang: 'RS', album: 'Agent harness', date: 'Sep 27, 2026', stars: 3, cover: 'zest' },
-  { name: 'larp-linux', owner: 'LemonMantis5571', lang: 'TS', album: 'Fake Arch desktop', date: 'Sep 10, 2026', stars: 0, cover: 'larp' },
-  { name: 'LimeBot-OS', owner: 'Ethereal-Lemons', lang: 'PY', album: 'Agentic assistant', date: 'Sep 3, 2026', stars: 16, cover: 'limebot' },
-  { name: 'Aero-Webring', owner: 'LemonMantis5571', lang: 'CSS', album: 'Webring template', date: 'Aug 9, 2026', stars: 0, cover: 'aero' },
-  { name: 'A-mess-Visual-Novel', label: 'A-mess Visual Novel', owner: 'LemonMantis5571', lang: 'PY', album: 'Visual novel', date: 'Jul 26, 2026', stars: 5, cover: 'amess' },
-  { name: 'MCP-Discord-Image-Downloader', label: 'MCP-Discord-Image…', owner: 'LemonMantis5571', lang: 'TS', album: 'Discord MCP', date: 'Jul 19, 2026', stars: 0, cover: 'mcp' },
-  { name: 'Ethereal-Theme', owner: 'Ethereal-Lemons', lang: 'JS', album: 'VS Code theme', date: 'Jul 16, 2026', stars: 2, cover: 'ethereal' },
-  { name: 'PokeMMO-Utilities', owner: 'LemonMantis5571', lang: 'TS', album: 'PokeMMO toolkit', date: 'May 23, 2026', stars: 12, cover: 'pokemmo' },
-  { name: 'SilentFail', owner: 'Ethereal-Lemons', lang: 'TS', album: 'Cron monitor', date: 'Mar 26, 2026', stars: 7, cover: 'silentfail' },
-];
+const REPO = 'LemonMantis5571/LemonMantis5571'; // this profile repo, where "play" issues are opened
 
-const CHIPS = ['Agents', 'Rust', 'TypeScript', 'Python', 'MCP', 'Games', 'Pokémon', 'Themes', 'Web', 'Tools'];
+// "Custom order": the six pinned repos in pin order, then the newest pushes.
+// `label` overrides `name`, `artists` overrides `owner` when text is too long for its column.
+const TRACKS = JSON.parse(readFileSync(join(ROOT, 'data', 'tracks.json'), 'utf8'));
+const STATE = JSON.parse(readFileSync(join(ROOT, 'data', 'now-playing.json'), 'utf8'));
 
-// The "now playing" track. Its description doubles as the lyrics preview.
+const CHIPS = ['Games', 'Agents', 'JavaScript', 'TypeScript', 'Rust', 'Python', 'Open source', 'Themes'];
+
+// The "now playing" track, picked by visitors through issues (see scripts/play.mjs).
+// Its description doubles as the lyrics preview.
+const NOW_TRACK = TRACKS.find((t) => t.name === STATE.track) ?? TRACKS[0];
 const NOW_PLAYING = {
-  track: TRACKS[0],
-  lyrics: ['A local-first coding', 'harness for agent', 'orchestration, with', 'explicit delegation.'],
-  lyricCard: '#b4531f',
-  lyricDim: '#51250e',
+  track: NOW_TRACK,
+  by: STATE.by,
+  lyrics: wrap(NOW_TRACK.desc, 214, 18, 700, 4),
+  lyricCard: NOW_TRACK.color,
+  lyricDim: mix(NOW_TRACK.color, '#000000', 0.55),
   seconds: 180, // must be a whole number of minutes so the clock digits loop cleanly
 };
+
+const slug = (t) => t.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const repoUrl = (t) => `https://github.com/${t.repo}`;
+const playUrl = (t) => {
+  const title = `play: ${t.name}`;
+  const body = `Pressing **Submit** puts **${t.label ?? t.name}** on the profile player as now playing.\n\nA bot picks this up, updates the player and closes the issue. It takes about a minute, and GitHub caches the image for a few more.`;
+  return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+};
+
+function mix(a, b, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
 
 const LINKS = [
   { file: 'link-portfolio.svg', label: 'Play portfolio', primary: true },
@@ -93,6 +103,24 @@ function textWidth(str, size, weight = 400) {
   return w * size * (weight >= 600 ? 1.05 : 1);
 }
 
+// Greedy word wrap to a pixel width; the last allowed line ends in an ellipsis if text is left over.
+function wrap(str, maxW, size, weight, maxLines) {
+  const lines = [];
+  let line = '';
+  for (const word of str.split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word;
+    if (textWidth(next, size, weight) <= maxW || !line) line = next;
+    else { lines.push(line); line = word; }
+  }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) {
+    const kept = lines.slice(0, maxLines);
+    kept[maxLines - 1] = kept[maxLines - 1].replace(/[\s,.:;]*\S*$/, '') + '…';
+    return kept;
+  }
+  return lines;
+}
+
 let clipSeq = 0;
 function coverUse(id, x, y, size, radius) {
   const clip = `cc${clipSeq++}`;
@@ -129,6 +157,7 @@ const ICONS = {
   device: `<rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="7" r="1.1" fill="currentColor"/>`,
   volume: `<path d="M3.5 9h4l5-4.2v14.4L7.5 15h-4Z" fill="currentColor"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`,
   npv: `<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 8h3.5v8H14Z" fill="currentColor"/>`,
+  mini: `<rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11.5" y="12" width="6.5" height="5" rx="1" fill="currentColor"/>`,
   fullscreen: `<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
   minimize: `<path d="M6 12h12" stroke="currentColor" stroke-width="1.4"/>`,
   maximize: `<rect x="6.5" y="6.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4"/>`,
@@ -181,6 +210,30 @@ const COVERS = {
     ${citrusSegments(52, 55, 27.5, 10, '#fdba74', '#fff4e0')}
     <circle cx="52" cy="55" r="27.5" fill="url(#g-zest-shine)"/>
     <text x="10" y="20" font-family='${FONT}' font-size="10" font-weight="800" fill="#fff7ed" letter-spacing="1.5">ZEST</text>`,
+
+  bifrost: `
+    <defs>
+      <linearGradient id="g-bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0a3c"/><stop offset=".7" stop-color="#3b2a8f"/><stop offset="1" stop-color="#6d4fd6"/></linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="url(#g-bf)"/>
+    <circle cx="16" cy="18" r="1.2" fill="#fff"/><circle cx="34" cy="10" r=".9" fill="#fff"/><circle cx="84" cy="14" r="1.3" fill="#fff"/><circle cx="70" cy="28" r=".8" fill="#fff"/>
+    ${['#f87171', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#818cf8', '#c084fc'].map((c, i) => `<path d="M${4 + i * 3} 78A${46 - i * 3} ${40 - i * 3} 0 0 1 ${96 - i * 3} 78" fill="none" stroke="${c}" stroke-width="3.2"/>`).join('')}
+    <path d="M0 78h100v22H0Z" fill="#0b0726"/>
+    <path d="M0 86h100M0 93h100M20 78l-8 22M40 78l-3 22M60 78l3 22M80 78l8 22" stroke="#8b7cf6" stroke-opacity=".5" stroke-width=".8"/>
+    <text x="50" y="58" text-anchor="middle" font-family='${FONT}' font-size="11" font-weight="800" fill="#fff" letter-spacing="2">BIFROST</text>`,
+
+  edgestore: `
+    <defs><linearGradient id="g-es" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#042f2e"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#g-es)"/>
+    <path d="M30 66a14 14 0 0 1 2-27.8 19 19 0 0 1 36 4A12 12 0 0 1 70 66Z" fill="#ccfbf1"/>
+    <path d="M50 74V47M40 56l10-10 10 10" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+  ucp: `
+    <defs><linearGradient id="g-ucp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#be185d"/><stop offset="1" stop-color="#3b0764"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#g-ucp)"/>
+    <path d="M28 38h44l-4 40H32Z" fill="#fdf2f8"/>
+    <path d="M40 40v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M38 52h24M38 60h24M38 68h14" stroke="#be185d" stroke-width="3.2" stroke-linecap="round"/>`,
 
   larp: `
     <defs><linearGradient id="g-larp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#1793d1"/></linearGradient></defs>
@@ -276,10 +329,11 @@ const coverDefs = Object.entries(COVERS)
 // ---------------------------------------------------------------------------
 
 const W = 1000;
-const H = 1040;
+const H = 1068;
 const TOP = 64; // top bar height
 const BAR = 72; // player bar height
-const PANEL_BOTTOM = H - BAR - 8;
+const CONNECT = 28; // green "Listening on…" bar under the player
+const PANEL_BOTTOM = H - CONNECT - BAR - 8;
 const SIDE = { x: 8, w: 72 };
 const RIGHT = { x: 728, w: 264 };
 const MAIN = { x: SIDE.x + SIDE.w + 8, w: RIGHT.x - 8 - (SIDE.x + SIDE.w + 8) };
@@ -323,9 +377,9 @@ function topBar() {
 function sidebar() {
   const cx = SIDE.x + SIDE.w / 2;
   const tiles = [
-    ['liked', 'square'], ['zest', 'square'], ['org', 'circle'], ['limebot', 'square'],
-    ['pokemmo', 'square'], ['aero', 'square'], ['avatar', 'circle'], ['amess', 'square'],
-    ['larp', 'square'], ['ethereal', 'square'], ['mcp', 'square'], ['silentfail', 'square'],
+    ['liked', 'square'], ['bifrost', 'square'], ['org', 'circle'], ['limebot', 'square'],
+    ['pokemmo', 'square'], ['zest', 'square'], ['edgestore', 'circle'], ['ucp', 'circle'],
+    ['avatar', 'circle'], ['larp', 'square'], ['aero', 'square'], ['amess', 'square'],
   ];
   let y = 172;
   const items = tiles.map(([id, shape]) => {
@@ -377,7 +431,7 @@ function actionRow() {
     ${icon('more', playCx + 142, cy - 14, 28, C.sub)}
 
     ${icon('search', x0 + MAIN.w - 206, cy - 9, 18, C.sub)}
-    <text x="${x0 + MAIN.w - 54}" y="${cy + 5}" text-anchor="end" class="s13 w6" fill="${C.sub}">Recently pushed</text>
+    <text x="${x0 + MAIN.w - 54}" y="${cy + 5}" text-anchor="end" class="s13 w6" fill="${C.sub}">Custom order</text>
     ${icon('list', x0 + MAIN.w - 44, cy - 10, 20, C.sub)}`;
 }
 
@@ -389,7 +443,10 @@ function chips() {
     const out = `<rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="rgba(255,255,255,0.1)"/><text x="${x + w / 2}" y="${y + 21}" text-anchor="middle" class="s13 w6" fill="${C.text}">${esc(label)}</text>`;
     x += w + 8;
     return out;
-  }).join('\n    ');
+  }).join('\n    ') + `
+    <rect x="${MAIN.x + MAIN.w - 90}" y="${y - 4}" width="90" height="40" fill="url(#g-chip-fade)"/>
+    <circle cx="${MAIN.x + MAIN.w - 34}" cy="${y + 16}" r="16" fill="${C.card}"/>
+    ${icon('forward', MAIN.x + MAIN.w - 43, y + 7, 18, C.text)}`;
 }
 
 function tableHeader() {
@@ -427,7 +484,7 @@ function rows() {
       <text x="${COL.title}" y="${top + 24}" class="s15 w5" fill="${titleColor}">${esc(t.label ?? t.name)}</text>
       <rect x="${COL.title}" y="${top + 31}" width="${badgeW}" height="15" rx="2" fill="${C.sub}"/>
       <text x="${COL.title + badgeW / 2}" y="${top + 42}" text-anchor="middle" class="s9 w7" fill="#000">${esc(t.lang)}</text>
-      <text x="${artistX}" y="${top + 43}" class="s13" fill="${C.sub}">${esc(t.owner)}</text>
+      <text x="${artistX}" y="${top + 43}" class="s13" fill="${C.sub}">${esc(t.artists ?? t.owner)}</text>
       <text x="${COL.album}" y="${top + 32}" class="s13" fill="${C.sub}">${esc(t.album)}</text>
       <text x="${COL.date}" y="${top + 32}" class="s13" fill="${C.sub}">${esc(t.date)}</text>
       <text x="${COL.stars}" y="${top + 32}" text-anchor="end" class="s13 tab" fill="${C.sub}">${t.stars}</text>
@@ -492,7 +549,7 @@ function rightPanel() {
     ${icon('more', x + w - 44, 84, 18, C.sub)}
     ${icon('close', x + w - 18, 84, 18, C.sub)}
     ${coverUse(t.cover, x, 114, w, 8)}
-    <text x="${x}" y="382" class="s22 w7" fill="${C.text}">${esc(t.name)}</text>
+    <text x="${x}" y="382" class="w7" font-size="${fitSize(t.label ?? t.name, 22, 700, w - 36)}" fill="${C.text}">${esc(t.label ?? t.name)}</text>
     <text x="${x}" y="404" class="s14" fill="${C.sub}">${esc(t.owner)}</text>
     ${icon('check', x + w - 24, 372, 24, C.green)}
     ${lyricsCard(x, 424, w)}
@@ -517,18 +574,19 @@ function clockDigits(x, y) {
 }
 
 function playerBar() {
-  const y0 = H - BAR;
+  const y0 = H - CONNECT - BAR;
   const cy = y0 + 28;
   const t = NOW_PLAYING.track;
+  const checkX = Math.round(84 + Math.max(textWidth(t.label ?? t.name, 14, 600), textWidth(t.owner, 12)) + 12);
   const barX = 328;
   const barW = 344;
   const total = `${Math.floor(NOW_PLAYING.seconds / 60)}:${String(NOW_PLAYING.seconds % 60).padStart(2, '0')}`;
   return `
   <g>
     ${coverUse(t.cover, 16, y0 + 8, 56, 4)}
-    <text x="84" y="${y0 + 32}" class="s14 w6" fill="${C.text}">${esc(t.name)}</text>
+    <text x="84" y="${y0 + 32}" class="s14 w6" fill="${C.text}">${esc(t.label ?? t.name)}</text>
     <text x="84" y="${y0 + 51}" class="s12" fill="${C.sub}">${esc(t.owner)}</text>
-    ${icon('check', 188, y0 + 20, 16, C.green)}
+    ${icon('check', checkX, y0 + 20, 16, C.green)}
 
     ${icon('shuffle', 396, cy - 10, 20, C.green)}
     <circle cx="406" cy="${cy + 14}" r="1.8" fill="${C.green}"/>
@@ -543,16 +601,37 @@ function playerBar() {
     <rect class="progress" x="${barX}" y="${y0 + 52}" width="${barW}" height="4" rx="2" fill="${C.text}"/>
     <text x="${barX + barW + 12}" y="${y0 + 58}" class="s12 tab" fill="${C.sub}">${total}</text>
 
-    ${icon('npv', 764, cy - 9, 18, C.green)}
-    <circle cx="773" cy="${cy + 14}" r="1.8" fill="${C.green}"/>
-    ${icon('mic', 794, cy - 9, 18, C.sub)}
-    ${icon('queue', 824, cy - 9, 18, C.sub)}
-    ${icon('device', 854, cy - 9, 18, C.sub)}
-    ${icon('volume', 884, cy - 9, 18, C.sub)}
-    <rect x="908" y="${cy - 2}" width="52" height="4" rx="2" fill="#4d4d4d"/>
-    <rect x="908" y="${cy - 2}" width="38" height="4" rx="2" fill="${C.text}"/>
+    ${icon('npv', 730, cy - 9, 18, C.green)}
+    <circle cx="739" cy="${cy + 14}" r="1.8" fill="${C.green}"/>
+    ${icon('mic', 760, cy - 9, 18, C.sub)}
+    ${icon('queue', 790, cy - 9, 18, C.sub)}
+    ${icon('device', 820, cy - 9, 18, C.sub)}
+    ${icon('volume', 850, cy - 9, 18, C.sub)}
+    <rect x="874" y="${cy - 2}" width="56" height="4" rx="2" fill="#4d4d4d"/>
+    <rect x="874" y="${cy - 2}" width="40" height="4" rx="2" fill="${C.text}"/>
+    ${icon('mini', 942, cy - 9, 18, C.sub)}
     ${icon('fullscreen', 970, cy - 9, 18, C.sub)}
   </g>`;
+}
+
+function connectBar() {
+  const y = H - CONNECT;
+  const by = NOW_PLAYING.by;
+  const right = by ? `Picked by @${by}` : `Listening on ${PROFILE.site}`;
+  return `
+  <clipPath id="clip-frame"><rect width="${W}" height="${H}" rx="14"/></clipPath>
+  <g clip-path="url(#clip-frame)">
+    <rect x="0" y="${y}" width="${W}" height="${CONNECT}" fill="${C.green}"/>
+    ${icon('play', 18, y + 7, 14, '#000')}
+    <text x="38" y="${y + 19}" class="s13 w7" fill="#000">Click any track to play it on this profile</text>
+    ${icon('volume', W - 28 - textWidth(right, 13, 700) - 24, y + 6, 16, '#000')}
+    <text x="${W - 28}" y="${y + 19}" text-anchor="end" class="s13 w7" fill="#000">${esc(right)}</text>
+  </g>`;
+}
+
+// Largest font size (up to `max`) at which `str` fits in `maxW`.
+function fitSize(str, max, weight, maxW) {
+  return Math.min(max, Math.floor((max * maxW) / textWidth(str, max, weight)));
 }
 
 function styles() {
@@ -604,11 +683,12 @@ function gradients() {
     <linearGradient id="g-bottom-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.panel}" stop-opacity="0"/><stop offset="1" stop-color="${C.panel}"/></linearGradient>
     <linearGradient id="g-banner" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset=".6" stop-color="#166534"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
     <linearGradient id="g-banner-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".45" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-chip-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c1630" stop-opacity="0"/><stop offset=".45" stop-color="#1c1630"/></linearGradient>
     <filter id="f-cover-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>`;
 }
 
-function profileSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="title desc">
+function profileSvg({ y = 0, h = H } = {}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${y} ${W} ${h}" width="${W}" height="${h}" role="img" aria-labelledby="title desc">
   <title id="title">${esc(PROFILE.name)} · ${esc(PLAYLIST.title)}</title>
   <desc id="desc">A Spotify-style desktop player showing ${esc(PROFILE.name)}'s public repositories as a playlist, with ${esc(NOW_PLAYING.track.name)} now playing.</desc>
   ${styles()}
@@ -623,6 +703,7 @@ function profileSvg() {
   ${mainPanel()}
   ${rightPanel()}
   ${playerBar()}
+  ${connectBar()}
 </svg>
 `;
 }
@@ -648,7 +729,138 @@ function linkSvg({ label, primary }) {
 `;
 }
 
-mkdirSync(join(ROOT, 'assets'), { recursive: true });
+// ---------------------------------------------------------------------------
+// Album pages: one Spotify-style album header per track, shown in the README's <details> list
+// ---------------------------------------------------------------------------
+
+const OWNER_AVATAR = { LemonMantis5571: 'avatar', 'Ethereal-Lemons': 'org' };
+
+function albumSvg(t) {
+  const AW = 1000;
+  const AH = 280;
+  const cover = 208;
+  const tx = 32 + cover + 32;
+  const textW = AW - tx - 32;
+  const title = t.label ?? t.name;
+  const titleSize = fitSize(title, 72, 900, textW);
+  const desc = wrap(t.desc, textW, 15, 400, 2);
+  const avatar = OWNER_AVATAR[t.owner] ?? t.cover;
+  const dot = `<tspan fill="${C.sub}"> • </tspan>`;
+  const meta = [
+    `<tspan class="w7" fill="${C.text}">${esc(t.owner)}</tspan>`,
+    ...(t.featuring ? [`<tspan class="w7" fill="${C.text}">${esc(t.featuring)}</tspan>`] : []),
+    `${t.year}`,
+    `★ ${t.stars}`,
+    esc(t.langName),
+  ].join(dot);
+  const symbols = [...new Set([t.cover, avatar])]
+    .map((id) => `<symbol id="cover-${id}" viewBox="0 0 100 100">${COVERS[id]}</symbol>`)
+    .join('\n    ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${AW} ${AH}" width="${AW}" height="${AH}" role="img" aria-label="${esc(title)}: ${esc(t.desc)}">
+  <style>
+    text { font-family: ${FONT}; }
+    .s14 { font-size: 14px; } .s15 { font-size: 15px; } .w6 { font-weight: 600; } .w7 { font-weight: 700; }
+  </style>
+  <defs>
+    <linearGradient id="g-album" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.color}"/><stop offset="1" stop-color="${mix(t.color, C.panel, 0.7)}"/></linearGradient>
+    <linearGradient id="g-album-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <filter id="f-cover-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+    ${symbols}
+  </defs>
+  <rect width="${AW}" height="${AH}" rx="12" fill="url(#g-album)"/>
+  <rect width="${AW}" height="${AH}" rx="12" fill="url(#g-album-shade)"/>
+  <g filter="url(#f-cover-shadow)"><rect x="32" y="36" width="${cover}" height="${cover}" rx="4" fill="#000"/></g>
+  ${coverUse(t.cover, 32, 36, cover, 4)}
+  <text x="${tx}" y="86" class="s14 w6" fill="${C.text}">${t.featuring ? 'Appears on' : 'Single'}</text>
+  <text x="${tx - 3}" y="${Math.round(86 + titleSize * 0.95)}" font-size="${titleSize}" font-weight="900" letter-spacing="-2" fill="${C.text}">${esc(title)}</text>
+  ${desc.map((line, i) => `<text x="${tx}" y="${190 + i * 21}" class="s15" fill="${C.text}" fill-opacity=".75">${esc(line)}</text>`).join('\n  ')}
+  ${coverUse(avatar, tx, 226, 24, 'circle')}
+  <text x="${tx + 32}" y="243" class="s14" fill="${C.sub}">${meta}</text>
+</svg>
+`;
+}
+
+// ---------------------------------------------------------------------------
+// README: the player is cut into stacked strips, each its own link
+// ---------------------------------------------------------------------------
+
+const PORTFOLIO = 'https://www.lemonmantis.dev';
+const visibleRows = Math.floor((PANEL_BOTTOM - ROW.top) / ROW.h);
+const lastY = ROW.top + visibleRows * ROW.h;
+const STRIPS = [
+  {
+    id: 'top', y: 0, h: ROW.top - 38, href: PORTFOLIO,
+    alt: `Spotify-style player: ${PROFILE.name}'s ${PLAYLIST.title} playlist. Opens the portfolio.`,
+  },
+  {
+    id: 'columns', y: ROW.top - 38, h: 38, href: `https://github.com/${PROFILE.handle}?tab=repositories`,
+    alt: 'Track list columns: title, album, date added, stars. Opens all repositories.',
+  },
+  ...TRACKS.slice(0, visibleRows).map((t, i) => ({
+    id: `track-${String(i + 1).padStart(2, '0')}`,
+    y: ROW.top + i * ROW.h,
+    h: ROW.h,
+    href: playUrl(t),
+    alt: `Track ${i + 1}: ${t.label ?? t.name} by ${t.artists ?? t.owner}, ${t.album}, ${t.stars} stars. Click to play it on this profile.`,
+  })),
+  {
+    id: 'player', y: lastY, h: H - lastY, href: repoUrl(NOW_PLAYING.track),
+    alt: `Now playing: ${NOW_PLAYING.track.label ?? NOW_PLAYING.track.name} by ${NOW_PLAYING.track.owner}${NOW_PLAYING.by ? `, picked by @${NOW_PLAYING.by}` : ''}. Opens the repository.`,
+  },
+];
+
+const LINK_ROW = [
+  [PORTFOLIO, 'link-portfolio.svg', 'Play portfolio'],
+  ['https://www.linkedin.com/in/leonel-guerrero-12b993246/', 'link-linkedin.svg', 'LinkedIn'],
+  [`https://github.com/${PROFILE.handle}?tab=repositories`, 'link-repos.svg', 'Repositories'],
+  ['https://github.com/Ethereal-Lemons', 'link-ethereal.svg', 'Ethereal-Lemons'],
+];
+
+function trackPage(t, i) {
+  const name = t.label ?? t.name;
+  return `<details>
+<summary><code>${String(i + 1).padStart(2, '0')}</code>&nbsp; <b>${esc(name)}</b> · ${esc([t.owner, t.featuring].filter(Boolean).join(', '))} · <i>${esc(t.album)}</i></summary>
+<br />
+<a href="${repoUrl(t)}"><img src="assets/tracks/${slug(t)}.svg" width="100%" alt="${esc(`${name}: ${t.desc}`)}" /></a>
+<p>
+  <a href="${esc(playUrl(t))}"><img src="assets/link-play-track.svg" height="40" alt="Play ${esc(name)} on this profile" /></a>
+  <a href="${repoUrl(t)}"><img src="assets/link-open-repo.svg" height="40" alt="Open ${esc(name)} on GitHub" /></a>
+</p>
+</details>`;
+}
+
+function readme() {
+  // The strips sit on one line with no whitespace between them, and align="top"
+  // removes the baseline gap under each image, so they read as one picture.
+  const player = STRIPS.map((st) =>
+    `<a href="${esc(st.href)}"><img src="assets/player/${st.id}.svg" width="100%" align="top" alt="${esc(st.alt)}" /></a>`,
+  ).join('');
+  const links = LINK_ROW.map(([href, file, alt]) => `  <a href="${href}"><img src="assets/${file}" height="40" alt="${alt}" /></a>`).join('\n');
+  const now = NOW_PLAYING.track;
+  const picked = NOW_PLAYING.by
+    ? `picked by <a href="https://github.com/${esc(NOW_PLAYING.by)}">@${esc(NOW_PLAYING.by)}</a>`
+    : 'click any track to pick the next one';
+  return `<!-- Generated by scripts/build-profile-art.mjs from data/*.json. Edit those, not this file. -->
+<p align="center">${player}</p>
+
+<p align="center">
+${links}
+</p>
+
+<p align="center"><sub>Now playing <b>${esc(now.label ?? now.name)}</b>, ${picked}.</sub></p>
+
+<h3 align="center">Tracks</h3>
+
+${TRACKS.map(trackPage).join('\n')}
+`;
+}
+
+for (const dir of ['assets', 'assets/player', 'assets/tracks']) mkdirSync(join(ROOT, dir), { recursive: true });
 writeFileSync(join(ROOT, 'assets', 'spotify-profile.svg'), profileSvg());
+for (const st of STRIPS) writeFileSync(join(ROOT, 'assets', 'player', `${st.id}.svg`), profileSvg(st));
+for (const t of TRACKS) writeFileSync(join(ROOT, 'assets', 'tracks', `${slug(t)}.svg`), albumSvg(t));
 for (const link of LINKS) writeFileSync(join(ROOT, 'assets', link.file), linkSvg(link));
-console.log(`wrote assets/spotify-profile.svg and ${LINKS.length} link buttons`);
+writeFileSync(join(ROOT, 'assets', 'link-play-track.svg'), linkSvg({ label: 'Play on this profile', primary: true }));
+writeFileSync(join(ROOT, 'assets', 'link-open-repo.svg'), linkSvg({ label: 'Open repo' }));
+writeFileSync(join(ROOT, 'README.md'), readme());
+console.log(`wrote README.md, ${STRIPS.length} player strips, ${TRACKS.length} album pages, ${LINKS.length + 2} buttons`);

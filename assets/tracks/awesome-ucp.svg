@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 280" width="1000" height="280" role="img" aria-label="awesome-ucp: A curated list of Universal Commerce Protocol resources, tools and implementations.">
+  <style>
+    text { font-family: "Spotify Mix","Circular Std","Segoe UI Variable Display","Segoe UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif; }
+    .s14 { font-size: 14px; } .s15 { font-size: 15px; } .w6 { font-weight: 600; } .w7 { font-weight: 700; }
+  </style>
+  <defs>
+    <linearGradient id="g-album" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9d174d"/><stop offset="1" stop-color="#3c1424"/></linearGradient>
+    <linearGradient id="g-album-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <filter id="f-cover-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+    <symbol id="cover-ucp" viewBox="0 0 100 100">
+    <defs><linearGradient id="g-ucp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#be185d"/><stop offset="1" stop-color="#3b0764"/></linearGradient></defs>
+    <rect width="100" height="100" fill="url(#g-ucp)"/>
+    <path d="M28 38h44l-4 40H32Z" fill="#fdf2f8"/>
+    <path d="M40 40v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#fdf2f8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M38 52h24M38 60h24M38 68h14" stroke="#be185d" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  </defs>
+  <rect width="1000" height="280" rx="12" fill="url(#g-album)"/>
+  <rect width="1000" height="280" rx="12" fill="url(#g-album-shade)"/>
+  <g filter="url(#f-cover-shadow)"><rect x="32" y="36" width="208" height="208" rx="4" fill="#000"/></g>
+  <clipPath id="cc322"><rect x="32" y="36" width="208" height="208" rx="4"/></clipPath><g clip-path="url(#cc322)"><use href="#cover-ucp" x="32" y="36" width="208" height="208"/></g>
+  <text x="272" y="86" class="s14 w6" fill="#ffffff">Appears on</text>
+  <text x="269" y="154" font-size="72" font-weight="900" letter-spacing="-2" fill="#ffffff">awesome-ucp</text>
+  <text x="272" y="190" class="s15" fill="#ffffff" fill-opacity=".75">A curated list of Universal Commerce Protocol resources, tools and implementations.</text>
+  <clipPath id="cc323"><circle cx="284" cy="238" r="12"/></clipPath><g clip-path="url(#cc323)"><use href="#cover-ucp" x="272" y="226" width="24" height="24"/></g>
+  <text x="304" y="243" class="s14" fill="#b3b3b3"><tspan class="w7" fill="#ffffff">Upsonic</tspan><tspan fill="#b3b3b3"> • </tspan><tspan class="w7" fill="#ffffff">LemonMantis5571</tspan><tspan fill="#b3b3b3"> • </tspan>2026<tspan fill="#b3b3b3"> • </tspan>★ 131<tspan fill="#b3b3b3"> • </tspan>Markdown</text>
+</svg>
