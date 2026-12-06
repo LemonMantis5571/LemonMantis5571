@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 462" width="1000" height="462" role="img" aria-labelledby="title desc">
   <title id="title">Leonel Guerrero · Liked Repos</title>
-  <desc id="desc">A Spotify-style desktop player showing Leonel Guerrero's public repositories as a playlist, with Zest-Harness now playing.</desc>
+  <desc id="desc">A Spotify-style desktop player showing Leonel Guerrero's public repositories as a playlist, with Bifrost-RO now playing.</desc>
   
   <style>
     text { font-family: "Spotify Mix","Circular Std","Segoe UI Variable Display","Segoe UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif; }
@@ -24,14 +24,14 @@
     @keyframes d-ten { to { transform: translateY(-96px); } }
     @keyframes d-min { to { transform: translateY(-48px); } }
 
-    @keyframes ly0 { 0%, 7.0% { fill: #571d05; } 7.1%, 93% { fill: #fff; } 97%, 100% { fill: #571d05; } }
+    @keyframes ly0 { 0%, 7.0% { fill: #21184c; } 7.1%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
     .ly0 { fill: #fff; animation: ly0 14s linear infinite; }
-    @keyframes ly1 { 0%, 25.6% { fill: #571d05; } 25.7%, 93% { fill: #fff; } 97%, 100% { fill: #571d05; } }
+    @keyframes ly1 { 0%, 25.6% { fill: #21184c; } 25.7%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
     .ly1 { fill: #fff; animation: ly1 14s linear infinite; }
-    @keyframes ly2 { 0%, 44.2% { fill: #571d05; } 44.3%, 93% { fill: #fff; } 97%, 100% { fill: #571d05; } }
-    .ly2 { fill: #571d05; animation: ly2 14s linear infinite; }
-    @keyframes ly3 { 0%, 62.8% { fill: #571d05; } 62.9%, 93% { fill: #fff; } 97%, 100% { fill: #571d05; } }
-    .ly3 { fill: #571d05; animation: ly3 14s linear infinite; }
+    @keyframes ly2 { 0%, 44.2% { fill: #21184c; } 44.3%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
+    .ly2 { fill: #21184c; animation: ly2 14s linear infinite; }
+    @keyframes ly3 { 0%, 62.8% { fill: #21184c; } 62.9%, 93% { fill: #fff; } 97%, 100% { fill: #21184c; } }
+    .ly3 { fill: #21184c; animation: ly3 14s linear infinite; }
 
     @media (prefers-reduced-motion: reduce) {
       .eq, .progress, .clock, .lyric { animation: none; }
@@ -271,9 +271,9 @@
     <path d="M104 490H704" stroke="rgba(255,255,255,0.1)"/>
     
     <g>
-      <text x="118" y="532" text-anchor="middle" class="s15" fill="#b3b3b3">1</text>
+      <g><rect class="eq eq0" x="111" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq1" x="115" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq2" x="119" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq3" x="123" y="520" width="2.6" height="14" rx="0.6" fill="#1ed760"/></g>
       <clipPath id="cc41"><rect x="140" y="507" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc41)"><use href="#cover-bifrost" x="140" y="507" width="40" height="40"/></g>
-      <text x="192" y="524" class="s15 w5" fill="#ffffff">Bifrost-RO</text>
+      <text x="192" y="524" class="s15 w5" fill="#1ed760">Bifrost-RO</text>
       <rect x="192" y="531" width="20" height="15" rx="2" fill="#b3b3b3"/>
       <text x="202" y="542" text-anchor="middle" class="s9 w7" fill="#000">JS</text>
       <text x="218" y="543" class="s13" fill="#b3b3b3">LemonMantis5571</text>
@@ -304,9 +304,9 @@
       <text x="692" y="640" text-anchor="end" class="s13 tab" fill="#b3b3b3">12</text>
     </g>
     <g>
-      <g><rect class="eq eq0" x="111" y="682" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq1" x="115" y="682" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq2" x="119" y="682" width="2.6" height="14" rx="0.6" fill="#1ed760"/><rect class="eq eq3" x="123" y="682" width="2.6" height="14" rx="0.6" fill="#1ed760"/></g>
+      <text x="118" y="694" text-anchor="middle" class="s15" fill="#b3b3b3">4</text>
       <clipPath id="cc44"><rect x="140" y="669" width="40" height="40" rx="4"/></clipPath><g clip-path="url(#cc44)"><use href="#cover-zest" x="140" y="669" width="40" height="40"/></g>
-      <text x="192" y="686" class="s15 w5" fill="#1ed760">Zest-Harness</text>
+      <text x="192" y="686" class="s15 w5" fill="#ffffff">Zest-Harness</text>
       <rect x="192" y="693" width="20" height="15" rx="2" fill="#b3b3b3"/>
       <text x="202" y="704" text-anchor="middle" class="s9 w7" fill="#000">RS</text>
       <text x="218" y="705" class="s13" fill="#b3b3b3">LemonMantis5571</text>
@@ -378,17 +378,17 @@
     <text x="744" y="96" class="s15 w7" fill="#ffffff">Liked Repos</text>
     <g transform="translate(932 84) scale(0.75)" color="#b3b3b3"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></g>
     <g transform="translate(958 84) scale(0.75)" color="#b3b3b3"><path d="m6.5 6.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="1.4"/></g>
-    <clipPath id="cc50"><rect x="744" y="114" width="232" height="232" rx="8"/></clipPath><g clip-path="url(#cc50)"><use href="#cover-zest" x="744" y="114" width="232" height="232"/></g>
-    <text x="744" y="382" class="w7" font-size="22" fill="#ffffff">Zest-Harness</text>
+    <clipPath id="cc50"><rect x="744" y="114" width="232" height="232" rx="8"/></clipPath><g clip-path="url(#cc50)"><use href="#cover-bifrost" x="744" y="114" width="232" height="232"/></g>
+    <text x="744" y="382" class="w7" font-size="22" fill="#ffffff">Bifrost-RO</text>
     <text x="744" y="404" class="s14" fill="#b3b3b3">LemonMantis5571</text>
     <g transform="translate(952 372) scale(1)" color="#1ed760"><circle cx="12" cy="12" r="10" fill="#1ed760"/><path d="m7.2 12.3 3.1 3.1 6.5-6.6" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
     
-    <rect x="744" y="424" width="232" height="180" rx="8" fill="#c2410c"/>
+    <rect x="744" y="424" width="232" height="180" rx="8" fill="#4a36a8"/>
     <text x="760" y="452" class="s14 w7" fill="#ffffff">Lyrics preview</text>
-    <text x="760" y="486" class="s18 w7 lyric ly0">A local-first coding</text>
-    <text x="760" y="514" class="s18 w7 lyric ly1">harness for agent</text>
-    <text x="760" y="542" class="s18 w7 lyric ly2">orchestration, with</text>
-    <text x="760" y="570" class="s18 w7 lyric ly3">explicit delegation.</text>
+    <text x="760" y="486" class="s18 w7 lyric ly0">Pre-Renewal Ragnarok</text>
+    <text x="760" y="514" class="s18 w7 lyric ly1">Online in the browser: a</text>
+    <text x="760" y="542" class="s18 w7 lyric ly2">WebGL 2 client and a</text>
+    <text x="760" y="570" class="s18 w7 lyric ly3">local rAthena host…</text>
     
     <rect x="744" y="620" width="232" height="330" rx="8" fill="#1f1f1f"/>
     <clipPath id="clip-banner"><path d="M744 760V628a8 8 0 0 1 8-8h216a8 8 0 0 1 8 8V760Z"/></clipPath>
@@ -418,8 +418,8 @@
   </g>
   
   <g>
-    <clipPath id="cc51"><rect x="16" y="976" width="56" height="56" rx="4"/></clipPath><g clip-path="url(#cc51)"><use href="#cover-zest" x="16" y="976" width="56" height="56"/></g>
-    <text x="84" y="1000" class="s14 w6" fill="#ffffff">Zest-Harness</text>
+    <clipPath id="cc51"><rect x="16" y="976" width="56" height="56" rx="4"/></clipPath><g clip-path="url(#cc51)"><use href="#cover-bifrost" x="16" y="976" width="56" height="56"/></g>
+    <text x="84" y="1000" class="s14 w6" fill="#ffffff">Bifrost-RO</text>
     <text x="84" y="1019" class="s12" fill="#b3b3b3">LemonMantis5571</text>
     <g transform="translate(198 988) scale(0.6666666666666666)" color="#1ed760"><circle cx="12" cy="12" r="10" fill="#1ed760"/><path d="m7.2 12.3 3.1 3.1 6.5-6.6" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
 
