@@ -847,6 +847,8 @@ function readme() {
 ${links}
 </p>
 
+<p align="center"><a href="https://committed.top/dev/lemonmantis5571"><img src="https://img.shields.io/badge/committed-%232%20in%20El%20Salvador-10b981?style=flat-square" alt="#2 in El Salvador on committed" /></a></p>
+
 <p align="center"><sub>Now playing <b>${esc(now.label ?? now.name)}</b>, ${picked}.</sub></p>
 
 <h3 align="center">Tracks</h3>

@@ -8,6 +8,8 @@
   <a href="https://github.com/Ethereal-Lemons"><img src="assets/link-ethereal.svg" height="40" alt="Ethereal-Lemons" /></a>
 </p>
 
+<p align="center"><a href="https://committed.top/dev/lemonmantis5571"><img src="https://img.shields.io/badge/committed-%232%20in%20El%20Salvador-10b981?style=flat-square" alt="#2 in El Salvador on committed" /></a></p>
+
 <p align="center"><sub>Now playing <b>Bifrost-RO</b>, picked by <a href="https://github.com/LemonMantis5571">@LemonMantis5571</a>.</sub></p>
 
 <h3 align="center">Tracks</h3>
